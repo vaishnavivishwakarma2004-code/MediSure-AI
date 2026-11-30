@@ -27,4 +27,5 @@ window.MediAPI = {
   ,async listScans(){return this.request('/scans');}
   ,async saveScan(record){return this.request('/scans',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(record)});}
   ,async deleteScan(id){return this.request('/scans/'+encodeURIComponent(id),{method:'DELETE'});}
+  ,async clearScans(){return this.request('/scans',{method:'DELETE'});}
 };

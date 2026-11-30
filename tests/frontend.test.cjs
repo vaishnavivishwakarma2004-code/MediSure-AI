@@ -28,7 +28,7 @@ async function run(){
   context.MediUploads.validate({name:'front.PNG',type:'image/png',size:10*1024*1024});
   for(const file of [{name:'bad.svg',type:'image/svg+xml',size:10},{name:'big.jpg',type:'image/jpeg',size:10*1024*1024+1},{name:'empty.png',type:'image/png',size:0},{name:'wrong.txt',type:'image/png',size:20}])assert.throws(()=>context.MediUploads.validate(file));
   assert.equal(context.MediUI.escape('<img onerror="x">'),'&lt;img onerror=&quot;x&quot;&gt;');
-  await assert.rejects(()=>context.MediAPI.getResult('sample-1'),/not enabled/);
+  await assert.rejects(()=>context.MediAPI.getResult('sample-1'),/Backend connection is unavailable/);
   const pages=fs.readdirSync(path.join(source,'..')).filter(f=>f.endsWith('.html'));
   assert.equal(pages.length,10);
   for(const page of pages){const html=fs.readFileSync(path.join(source,'..',page),'utf8');const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size,`${page}: duplicate IDs`);for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){if(!m[1].startsWith('#')&&!m[1].includes('://'))assert.ok(fs.existsSync(path.join(source,'..',m[1].split('?')[0])),`${page}: missing ${m[1]}`);}}

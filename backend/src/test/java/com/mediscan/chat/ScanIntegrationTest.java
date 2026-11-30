@@ -29,5 +29,9 @@ class ScanIntegrationTest {
                 .andExpect(jsonPath("$[0].id").value(id));
         mvc.perform(delete("/api/scans/" + id)).andExpect(status().isNoContent());
         mvc.perform(get("/api/scans")).andExpect(jsonPath("$").isEmpty());
+        mvc.perform(post("/api/scans").contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isCreated());
+        mvc.perform(delete("/api/scans")).andExpect(status().isNoContent());
+        mvc.perform(get("/api/scans")).andExpect(jsonPath("$").isEmpty());
     }
 }

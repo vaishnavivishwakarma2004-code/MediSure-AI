@@ -68,6 +68,12 @@ public class ScanController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Scan not found");
     }
 
+    @DeleteMapping
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void clear() {
+        db.update("DELETE FROM scans");
+    }
+
     private String field(Map<String, Object> input, String key) {
         Object value = input.get(key);
         if (!(value instanceof String text) || text.isBlank() || text.length() > 200)

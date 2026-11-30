@@ -99,3 +99,25 @@ body[data-page="help"] .chat-mobile-cta{display:none}
   .topbar .dropdown:first-of-type{display:none}
   .sidebar nav>a{font-size:13px}
 }
+
+/* Scan history controls stay visible when the table scrolls on phones. */
+.history-heading-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+.history-heading-actions .btn{min-height:44px}
+.btn.danger-outline{color:#9b3939;border-color:#e7c7c7;background:#fffafa}
+.btn.danger-outline:hover:not(:disabled){color:#842f2f;background:#fff0f0;border-color:#d89999}
+.history-delete-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:7px 10px;border:1px solid #edcece;border-radius:7px;background:#fff8f8;color:#9b3939;font-size:11px;font-weight:650}
+.history-delete-btn .icon{width:14px;height:14px}
+.history-delete-btn:hover{background:#ffebeb}
+#history-table th:last-child,#history-table td:last-child{position:sticky;right:0;z-index:1;background:var(--card);box-shadow:-7px 0 12px -10px #152e1d55}
+#history-table th:last-child{background:var(--bg)}
+#history-table td:last-child{display:flex;align-items:center;gap:5px}
+@media(max-width:620px){
+  .history-heading-actions{width:100%;justify-content:stretch;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .history-heading-actions .btn{white-space:normal;text-align:center;padding:9px}
+  .history-heading-actions .btn:first-child{grid-column:1/-1}
+  body[data-page="history"] .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  body[data-page="history"] .filters .field{min-width:0}
+  body[data-page="history"] .filters .field:first-child{grid-column:1/-1}
+  body[data-page="history"] .filters #reset-filters{grid-column:1/-1;min-height:44px}
+  #history-table .table-wrap{overflow-x:auto}
+}

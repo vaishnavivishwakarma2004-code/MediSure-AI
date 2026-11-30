@@ -15,6 +15,8 @@ const context = vm.createContext({
       return { ok: true, status: 201, json: async () => ({ id: 'server-id', date: '2026-11-24' }) };
     if (url === '/api/scans/server-id' && options.method === 'DELETE')
       return { ok: true, status: 204 };
+    if (url === '/api/scans' && options.method === 'DELETE')
+      return { ok: true, status: 204 };
     throw Error(`Unexpected request: ${url}`);
   }
 });
@@ -26,6 +28,7 @@ vm.runInContext(fs.readFileSync(path.join(__dirname, '../web/js/api-service.js')
   assert.equal((await api.listScans()).length, 0);
   assert.equal((await api.saveScan({ name: 'Sample' })).id, 'server-id');
   assert.equal(await api.deleteScan('server-id'), null);
+  assert.equal(await api.clearScans(), null);
   assert.equal(calls[2].options.credentials, 'same-origin');
   assert.equal(calls[2].options.headers['Content-Type'], 'application/json');
   console.log('PASS: database API discovery, list, save, delete, and same-origin transport.');
