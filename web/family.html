@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#087f5b">
+  <meta name="description" content="Family medicine schedules and reminders in MediSure AI.">
+  <title>MediSure AI · Family medicines</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/demo-data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/api-service.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/uploads.js" defer></script>
+  <script src="js/script.js" defer></script>
+  <script src="js/family.js" defer></script>
+</head>
+<body data-page="family">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="shell"></div>
+  <main class="main" id="main">
+    <section class="page-heading">
+      <div><p class="eyebrow">CARE FOR THE PEOPLE CLOSE TO YOU</p><h1>Family medicines</h1><p>Keep each person's medicine and daily reminder time together.</p></div>
+      <button class="btn" id="enable-reminders" type="button"><span data-icon="bell"></span> Enable notifications</button>
+    </section>
+    <div class="notice green-notice"><span data-icon="shield"></span><div><strong>Private on this device</strong><p>Family names and medicines stay in this browser. Reminders run while this website is open. Browser notifications also need your permission.</p></div></div>
+    <section class="family-summary" id="family-summary" aria-live="polite"></section>
+    <div class="family-layout">
+      <section class="card card-pad">
+        <div class="card-header"><div><h2>Family members</h2><p>Add a person before saving their medicine.</p></div><span data-icon="pill"></span></div>
+        <form id="member-form" class="family-form">
+          <div class="field"><label for="member-name">Name</label><input id="member-name" maxlength="60" required placeholder="e.g. Mom"></div>
+          <div class="field"><label for="member-relation">Relationship</label><select id="member-relation"><option>Self</option><option>Parent</option><option>Partner</option><option>Child</option><option>Other</option></select></div>
+          <button class="btn" type="submit"><span data-icon="plus"></span> Add member</button>
+        </form>
+        <div id="member-list" class="family-member-list" aria-live="polite"></div>
+      </section>
+      <section class="card card-pad">
+        <div class="card-header"><div><h2>Medicine reminder</h2><p>Save one daily time per entry. Add another entry for a second time.</p></div><span data-icon="clock"></span></div>
+        <form id="medicine-form" class="family-form">
+          <input id="medicine-id" type="hidden">
+          <div class="field"><label for="medicine-member">Family member</label><select id="medicine-member" required></select></div>
+          <div class="field"><label for="medicine-name">Medicine name</label><input id="medicine-name" maxlength="100" required placeholder="Name on the prescription"></div>
+          <div class="family-form-row">
+            <div class="field"><label for="medicine-dose">Dose / instruction</label><input id="medicine-dose" maxlength="100" placeholder="As prescribed"></div>
+            <div class="field"><label for="medicine-time">Daily time</label><input id="medicine-time" type="time" required></div>
+          </div>
+          <div class="field"><label for="medicine-notes">Notes (optional)</label><input id="medicine-notes" maxlength="150" placeholder="e.g. after breakfast"></div>
+          <div class="family-form-actions"><button class="btn" id="save-medicine" type="submit"><span data-icon="plus"></span> Save reminder</button><button class="btn secondary" id="cancel-medicine-edit" type="button" hidden>Cancel edit</button></div>
+        </form>
+      </section>
+    </div>
+    <section class="card card-pad family-schedule-section">
+      <div class="card-header"><div><h2>Daily schedule</h2><p>Times use this device's local clock.</p></div><span class="badge green" id="medicine-count">0 reminders</span></div>
+      <div id="medicine-list" class="medicine-schedule-list" aria-live="polite"></div>
+    </section>
+    <footer class="footer"><p>Reminders help organize a schedule; always follow the instructions from your clinician or pharmacist.</p><span>MediSure AI</span></footer>
+  </main>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <dialog id="modal" class="modal" aria-labelledby="modal-title"></dialog>
+  <noscript><p>Please enable JavaScript to use family reminders.</p></noscript>
+</body>
+</html>

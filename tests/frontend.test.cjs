@@ -30,8 +30,8 @@ async function run(){
   assert.equal(context.MediUI.escape('<img onerror="x">'),'&lt;img onerror=&quot;x&quot;&gt;');
   await assert.rejects(()=>context.MediAPI.getResult('sample-1'),/Backend connection is unavailable/);
   const pages=fs.readdirSync(path.join(source,'..')).filter(f=>f.endsWith('.html'));
-  assert.equal(pages.length,10);
+  assert.equal(pages.length,11);
   for(const page of pages){const html=fs.readFileSync(path.join(source,'..',page),'utf8');const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size,`${page}: duplicate IDs`);for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){if(!m[1].startsWith('#')&&!m[1].includes('://'))assert.ok(fs.existsSync(path.join(source,'..',m[1].split('?')[0])),`${page}: missing ${m[1]}`);}}
-  console.log('PASS: JavaScript syntax, 10-page references/IDs, demo scenarios, history persistence/deletion/corrupt storage, upload boundaries, text escaping, disabled backend.');
+  console.log('PASS: JavaScript syntax, 11-page references/IDs, sample scenarios, history persistence/deletion/corrupt storage, upload boundaries, text escaping, disabled backend.');
 }
 run().catch(error=>{console.error(error);process.exitCode=1;});

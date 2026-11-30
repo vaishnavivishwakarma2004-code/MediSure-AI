@@ -121,3 +121,57 @@ body[data-page="help"] .chat-mobile-cta{display:none}
   body[data-page="history"] .filters #reset-filters{grid-column:1/-1;min-height:44px}
   #history-table .table-wrap{overflow-x:auto}
 }
+
+/* Family medicine schedules and reminders. */
+.family-preview{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 20px;margin-bottom:20px;border-color:#b9dfc7;background:linear-gradient(110deg,#effaf2,#ffffff)}
+.family-preview>div{display:flex;align-items:center;gap:12px;min-width:0}
+.family-preview strong{display:block;font-size:13px;color:var(--forest)}
+.family-preview p{font-size:11px;margin-top:3px}
+.family-preview-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#d9f2e4;color:var(--primary);flex:none}
+.family-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;margin-bottom:20px}
+.family-form{display:flex;flex-direction:column;gap:14px}
+.family-form-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,.6fr);gap:12px}
+.family-form .btn{align-self:flex-start;min-height:44px}
+.family-form-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.family-member-list{display:flex;flex-direction:column;gap:8px;margin-top:22px}
+.family-member{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg)}
+.family-member>span:nth-child(2){flex:1;min-width:0}
+.family-member strong,.family-member small{display:block;overflow-wrap:anywhere}
+.family-member strong{font-size:12px}
+.family-member .icon-btn{min-width:44px;min-height:44px}
+.family-empty{padding:15px;border:1px dashed var(--border);border-radius:10px;font-size:12px}
+.family-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.family-summary>div{padding:15px 18px;background:var(--card);border:1px solid var(--border);border-radius:12px}
+.family-summary strong,.family-summary span{display:block}
+.family-summary strong{color:var(--forest);font-size:23px;line-height:1.25}
+.family-summary span{color:var(--muted);font-size:11px;margin-top:4px}
+.medicine-schedule-list{display:flex;flex-direction:column;gap:10px}
+.medicine-schedule-item{display:flex;align-items:center;gap:14px;padding:15px;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
+.medicine-schedule-item.is-paused{opacity:.68}
+.schedule-time{flex:none;min-width:80px;font-size:17px;font-weight:700;color:var(--primary)}
+.schedule-details{flex:1;min-width:0}
+.schedule-details strong{font-size:13px;overflow-wrap:anywhere}
+.schedule-details p{font-size:11px;overflow-wrap:anywhere}
+.schedule-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.danger-text{color:#9b3939}
+.reminder-panel-item{padding:7px 0;border-top:1px solid var(--border);overflow-wrap:anywhere}
+.sidebar nav>a[href="settings.html"]{cursor:pointer;min-height:48px;border:1px solid var(--border);background:var(--card);font-weight:650;color:var(--forest)}
+.sidebar nav>a[href="settings.html"]:hover{background:#e4f5eb;border-color:#9dcdb0}
+.settings-shortcut{min-width:44px;min-height:44px;color:var(--forest)}
+.settings-shortcut:hover{background:#e4f5eb}
+@media(max-width:720px){.family-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){
+  .family-preview{align-items:flex-start;flex-direction:column}
+  .family-preview .btn{width:100%;min-height:44px}
+  .family-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .family-summary>div{padding:11px}
+  .family-summary strong{font-size:18px}
+  .family-summary span{font-size:9px}
+  .family-form-row{grid-template-columns:minmax(0,1fr)}
+  .medicine-schedule-item{align-items:flex-start;flex-wrap:wrap}
+  .schedule-time{min-width:0}
+  .schedule-details{flex-basis:60%}
+  .schedule-actions{width:100%;justify-content:flex-end;padding-top:9px;border-top:1px solid var(--border)}
+  .schedule-actions .text-btn{min-height:40px;padding:4px}
+  .topbar .dropdown:first-of-type{display:block}
+}

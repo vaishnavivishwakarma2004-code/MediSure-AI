@@ -21,6 +21,10 @@ The default database is an embedded H2 file in `data/`. It needs no MySQL instal
 
 The chat request travels from the browser to `POST /api/chat`, then to the OpenAI Responses API. Only typed conversation text is sent; images and scan history are not attached. The API key stays in the backend environment. The browser stores uploaded images locally, while the database stores demo scan metadata. The app is bound to `127.0.0.1` and is intended for a local demonstration.
 
+## Family medicine reminders
+
+Open `family.html` inside the app. Add a family member, then save each medicine with a daily time. You can edit, pause, resume, or delete reminders. The dashboard shows the next reminder. Family names, medicines, and reminder times stay in that browser's local storage and are not uploaded to the shared scan database. A tab of this website must remain open for the reminder timer to run. Browser notifications need permission and a secure origin; in-app reminders work while the page is open. Closed-browser and cross-device push reminders require authenticated accounts and a notification service, which this prototype does not yet provide.
+
 ## Verification
 
 Run `mvn -f backend/pom.xml test` with Java 21 and Maven configured. The backend tests use an in-memory H2 database and a fake provider, so they do not require a live API key. Browser interaction and a live OpenAI reply must be checked separately using your own key.
