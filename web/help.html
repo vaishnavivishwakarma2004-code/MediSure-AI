@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MediSure AI chat assistant for app guidance and packaging terms.">
+  <meta name="theme-color" content="#087f5b">
+  <title>MediSure AI · AI Help Center</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chat.css">
+  <script src="js/demo-data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/api-service.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/uploads.js" defer></script>
+  <script src="js/script.js" defer></script>
+  <script src="js/chat-service.js" defer></script>
+  <script src="js/local-help.js" defer></script>
+  <script src="js/chat.js" defer></script>
+</head>
+<body data-page="help">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="shell"></div>
+  <main class="main" id="main">
+    <section class="page-heading">
+      <div><p class="eyebrow">A LITTLE GUIDANCE GOES A LONG WAY</p><h1>Chat with MediSure AI</h1><p>Ask about the app and medicine packaging terms. Open this page anytime from the Chat button.</p></div>
+      <span class="badge green">CHAT ASSISTANT</span>
+    </section>
+    <div class="help-layout">
+      <section class="card chat-card" aria-label="AI help conversation">
+        <header class="chat-header">
+          <div><h2>Your chat</h2><p id="chat-connection" role="status">Checking connection…</p></div>
+          <button class="text-btn" id="clear-chat" type="button">Clear conversation</button>
+        </header>
+        <section class="chat-setup" id="chat-setup" hidden>
+          <h3>Connect your AI assistant</h3>
+          <p id="setup-status"></p>
+          <p>Run the Java backend with <code>OPENAI_API_KEY</code> set, then open <code>http://localhost:8080/help.html</code>. Keep the key on the server—never paste it into chat.</p>
+          <button class="btn secondary" id="check-connection" type="button">Check connection</button>
+        </section>
+        <div class="chat-scroll">
+          <div class="chat-empty" id="chat-empty">
+            <div class="icon-tile"><span data-icon="shield"></span></div>
+            <h2>A clearer answer starts here.</h2>
+            <p>Ask how to use MediSure AI or what a packaging term means. Choose a question to get started.</p>
+            <div class="prompt-grid">
+              <button type="button" data-prompt="How do I take a clear photo for a medicine scan?">How do I take a good scan photo? →</button>
+              <button type="button" data-prompt="What does 'Requires verification' mean in this app?">What does “Requires verification” mean? →</button>
+              <button type="button" data-prompt="What are batch number, MFG, EXP and MRP on a package?">Help me understand label terms →</button>
+              <button type="button" data-prompt="Which features are real and which are still unavailable?">What can MediSure AI do today? →</button>
+            </div>
+          </div>
+          <div id="chat-messages" role="log" aria-live="polite" aria-label="Chat messages" aria-relevant="additions"></div>
+        </div>
+        <p class="chat-typing" id="chat-typing" role="status" hidden>Preparing an AI reply…</p>
+        <form class="chat-composer" id="chat-form">
+          <label for="chat-input">Your question</label>
+          <textarea id="chat-input" maxlength="2000" rows="3" required placeholder="Type a question about the app or a package label…"></textarea>
+          <p class="chat-error" id="chat-error" role="alert"></p>
+          <div class="composer-actions">
+            <small><span id="chat-count">0 / 2,000</span> · Shift + Enter for a new line</small>
+            <div class="actions"><button class="btn secondary" type="button" id="chat-stop" hidden>Stop waiting</button><button class="btn" id="chat-send" type="submit" disabled>Send question <span data-icon="arrow"></span></button></div>
+          </div>
+          <p class="chat-privacy">Sending shares your question and up to five recent conversation turns with OpenAI through this backend. Photos, scan history and profile are not attached. Chat stays in page memory and is cleared on reload. Avoid personal medical details. Provider data policies still apply.</p>
+        </form>
+      </section>
+      <aside class="help-aside">
+        <section class="card card-pad"><h2>A helpful guide, with limits.</h2><p>This AI can make mistakes. Use it for app help and general explanations, not medical decisions.</p><ul><li>No diagnosis, prescriptions or personal dosage advice.</li><li>No medicine authenticity or safety certification.</li><li>No access to your uploaded photos or scan records.</li></ul><p>For a personal medicine question, speak with a qualified pharmacist or clinician.</p></section>
+        <section class="card card-pad"><h2>Quick answers</h2>
+          <details><summary>Is medicine scanning real AI?</summary><p>Not yet. The scanner still uses clearly labelled sample scenarios. This chatbot is the feature connected to the AI API.</p></details>
+          <details><summary>Where is my API key?</summary><p>Only in the Java server’s environment. It is never stored in the website or sent to the browser.</p></details>
+          <details><summary>How does Local help work?</summary><p>Without an API key, the help center uses built-in answers about the app and packaging terms. For an open-ended AI conversation, start the backend with your own API key and reload this page.</p></details>
+          <details><summary>Does clearing chat delete provider data?</summary><p>It clears this page’s conversation only. The backend requests store:false; that does not override the provider’s applicable data retention policies.</p></details>
+        </section>
+      </aside>
+    </div>
+    <footer class="footer"><p>AI-generated information can be inaccurate. This application does not replace professional medical advice or laboratory authentication.</p><span>MediSure AI · AI Help</span></footer>
+  </main>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <dialog id="modal" class="modal" aria-labelledby="modal-title"></dialog>
+  <noscript>Please enable JavaScript to use AI chat.</noscript>
+</body>
+</html>
